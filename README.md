@@ -18,6 +18,8 @@
 
 ## Featured projects
 
+<a href="https://shelfmind-ai-raj2003.vercel.app"><img src="./assets/projects/shelfmind.svg" width="100%" alt="ShelfMind AI: helps multi-store retailers decide what to order, how much, and where to move stock. Next.js, TypeScript, FastAPI, PostgreSQL, scikit-learn. Live demo."></a>
+
 <p align="center">
 <a href="https://capzoryx.vercel.app/demo"><img src="./assets/projects/capzoryx.svg" width="49%" alt="Capzoryx: cash-flow copilot for small shops. Warns weeks before cash runs short. Python, team project. Live demo."></a>
 <a href="https://trajectiq-omega.vercel.app"><img src="./assets/projects/trajectiq.svg" width="49%" alt="Trajectiq: spacecraft design and mission simulator for NASA Space Apps Challenge 2026. React, 3D, team project. Live demo."></a>
