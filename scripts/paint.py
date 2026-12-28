@@ -179,6 +179,24 @@ def cards():
         save(f"projects/{slug}.svg", 440, 242, b, f"{name}. {note}. {' '.join(lines)} {', '.join(tech)}.", "@keyframes dot{50%{opacity:.25}}.dot{animation:dot 2s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.dot{animation:none}}")
 
 
+def featured():
+    """ShelfMind: one wide card with a small forecast drawing."""
+    b = text(32, 54, "ShelfMind AI", 33, IVORY, 700) + text(32, 82, "Featured, my own full-stack build", 18, MARI)
+    x = 40 + measure("ShelfMind AI", 33, 700)
+    b += f'<rect x="{x:.0f}" y="31" width="62" height="26" rx="13" fill="{TEAL}"/><circle class="dot" cx="{x + 14:.0f}" cy="44" r="4" fill="{IVORY}"/>' + text(round(x + 24), 49.5, "Live", 15.5, IVORY, 700)
+    for i, t in enumerate(("Helps multi-store retailers decide what to order, how much,", "and where to move stock. It forecasts demand for every store", "and product, then sets reorder points from its own past error.")):
+        b += text(32, 122 + i * 27, t, 20)
+    b += chips(32, 198, ["Next.js", "TypeScript", "FastAPI", "PostgreSQL", "scikit-learn"], 17)
+    past = [(620, 158), (644, 140), (668, 150), (692, 118), (716, 132), (740, 104), (764, 116)]
+    b += "".join(f'<path d="M612,{y}H868" stroke="{LINE}" stroke-width="1.2"/>' for y in (60, 100, 140, 180))
+    b += f'<path d="M764,116L790,84L816,92L842,58L862,50V104L842,108L816,134L790,122Z" fill="{MARI}" opacity=".2"/>'
+    b += f'<path d="M{"L".join(f"{x},{y}" for x, y in past)}" fill="none" stroke="{IVORY}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>'
+    b += f'<path class="next" d="M764,116L790,103L816,113L842,83L862,77" fill="none" stroke="{MARI}" stroke-width="3.5" stroke-dasharray="2 8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="764" cy="116" r="6" fill="{MARI}"/>'
+    b += text(620, 212, "sales so far", 16, SOFT) + text(868, 212, "forecast", 16, MARI, 500, "end")
+    save("projects/shelfmind.svg", 900, 252, b, "ShelfMind AI. Helps multi-store retailers decide what to order, how much, and where to move stock. Next.js, TypeScript, FastAPI, PostgreSQL, scikit-learn.",
+         "@keyframes dot{50%{opacity:.25}}.dot{animation:dot 2s ease-in-out infinite}@keyframes next{to{stroke-dashoffset:-20}}.next{animation:next 1.6s linear infinite}@media (prefers-reduced-motion:reduce){*{animation:none!important}}")
+
+
 def recognition():
     items = [("Champion", "Project Showcase", "EEE Tech Fest 2.0, BUBT", "Team AgroNova, Dec 2026"),
              ("2nd Runner-Up", "AI Talent Hunt, Senior", "BUBT, solo data contest", "Dec 2026"),
@@ -206,6 +224,6 @@ def button(slug, label, w):
 
 
 if __name__ == "__main__":
-    header(); cards(); recognition(); skills()
+    header(); featured(); cards(); recognition(); skills()
     button("linkedin", "LinkedIn", 128); button("email", "Email", 104)
     print("painted")
