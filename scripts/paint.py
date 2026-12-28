@@ -182,7 +182,7 @@ def cards():
 def featured():
     """ShelfMind: one wide card with a small forecast drawing."""
     b = text(32, 54, "ShelfMind AI", 33, IVORY, 700) + text(32, 82, "Featured, my own full-stack build", 18, MARI)
-    x = 40 + measure("ShelfMind AI", 33, 700)
+    x = 52 + measure("ShelfMind AI", 33, 700)
     b += f'<rect x="{x:.0f}" y="31" width="62" height="26" rx="13" fill="{TEAL}"/><circle class="dot" cx="{x + 14:.0f}" cy="44" r="4" fill="{IVORY}"/>' + text(round(x + 24), 49.5, "Live", 15.5, IVORY, 700)
     for i, t in enumerate(("Helps multi-store retailers decide what to order, how much,", "and where to move stock. It forecasts demand for every store", "and product, then sets reorder points from its own past error.")):
         b += text(32, 122 + i * 27, t, 20)
