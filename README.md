@@ -29,7 +29,7 @@
 <a href="https://github.com/Raj2003-bubt/Vortex---Real-Time-Voice-Changer"><img src="./assets/projects/vortex.svg" width="49%" alt="Vortex: real-time voice changer with ten presets and a live waveform. Java, JavaFX, team project."></a>
 </p>
 
-<sub>Source code for the live demos: <a href="https://github.com/Raj2003-bubt/shelfmind-ai">ShelfMind</a>, <a href="https://github.com/Raj2003-bubt/Capzoryx">Capzoryx</a>, <a href="https://github.com/Raj2003-bubt/Trajectiq">Trajectiq</a></sub>
+<sub>Capzoryx, Trajectiq, AgroNova, QueryGuard and Vortex are team projects. Source code for the live demos: <a href="https://github.com/Raj2003-bubt/shelfmind-ai">ShelfMind</a>, <a href="https://github.com/Raj2003-bubt/Capzoryx">Capzoryx</a>, <a href="https://github.com/Raj2003-bubt/Trajectiq">Trajectiq</a></sub>
 
 ## Achievements and research
 
