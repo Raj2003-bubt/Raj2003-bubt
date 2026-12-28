@@ -48,6 +48,27 @@ def text(x, y, s, size, fill=IVORY, weight=500, anchor="start"):
     return f'<text class="w{weight}" x="{x:g}" y="{y:g}" font-size="{size}" fill="{fill}" text-anchor="{anchor}">{s}</text>'
 
 
+WIDTHS = {}
+
+
+def measure(s, size, weight=500):
+    if weight not in WIDTHS:
+        f = TTFont(os.path.join(FONTS, f"hind-siliguri/files/hind-siliguri-latin-{weight}-normal.woff2"))
+        WIDTHS[weight] = f.getBestCmap(), f["hmtx"], f["head"].unitsPerEm
+    cmap, hmtx, em = WIDTHS[weight]
+    return sum(hmtx[cmap[ord(c)]][0] for c in s) * size / em
+
+
+def chips(x, y, names, size, fill=RAISED, gap=8, pad=11):
+    """A row of small labels, each as wide as its word."""
+    out, h = "", size * 1.75
+    for n in names:
+        w = measure(n, size) + 2 * pad
+        out += f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="{h:.1f}" rx="7" fill="{fill}" stroke="{LINE}" stroke-width="1.2"/>' + text(round(x + pad, 1), y + h * .69, n, size)
+        x += w + gap
+    return out
+
+
 # ---------- the rickshaw ----------
 def pol(cx, cy, r, deg):
     a = math.radians(deg)
@@ -106,22 +127,25 @@ def rickshaw():
 
 # ---------- panels ----------
 def header():
-    W, H, road = 900, 340, 302
-    b = f'<circle cx="738" cy="178" r="94" fill="{MARI}"/>'
+    W, H, road = 900, 366, 328
+    b = f'<circle cx="738" cy="200" r="96" fill="{MARI}"/>'
     x = 500
     for i, (w, h) in enumerate(((44, 50), (34, 84), (52, 62), (30, 112), (46, 78), (38, 132), (56, 58), (40, 98), (60, 72))):
         b += f'<rect x="{x}" y="{road - h}" width="{w + 1}" height="{h}" fill="{("#1a2855", "#223264")[i % 2]}"/>'
         b += "".join(f'<rect x="{x + 9 + 13 * (j % 2)}" y="{road - h + 12 + 17 * (j // 2)}" width="5" height="7" fill="{MARI}" opacity="{(.8, .15, .15, .5, .15)[(i + j) % 5]}"/>' for j in range(2 * ((h - 30) // 17)))
         x += w
     b += f'<rect y="{road}" width="{W}" height="{H - road}" fill="{DARK}"/><path d="M0,{road}H{W}" stroke="{LINE}" stroke-width="2"/>'
-    b += text(48, 60, "ফাহিম আলী রাজ", 25, MARI) + text(45, 122, "Fahim Ali Raj", 68, IVORY, 700)
-    b += text(48, 160, "Software developer, researching AI security", 24) + text(48, 189, "Computer Science and Engineering, BUBT, Dhaka", 19, SOFT)
+    b += text(48, 56, "ফাহিম আলী রাজ", 24, MARI) + text(45, 116, "Fahim Ali Raj", 66, IVORY, 700)
+    for i, role in enumerate(("Full-stack developer", "AI security researcher", "Hackathon builder")):
+        b += f'<g class="role r{i}">{text(48, 156, role, 27, MARI, 700)}</g>'
+    b += text(48, 190, "I build software that explains its decisions,", 20.5) + text(48, 216, "and test AI for the ways it can be tricked.", 20.5)
     b += f'<g transform="translate(0,{road + 8})"><g class="ride"><g transform="scale(.48)">{rickshaw()}</g></g></g>'
     b += "".join(f'<g transform="translate({i * 20 + 10},{H})"><circle r="9" fill="{PAINTS[i % 4]}"/><circle r="4" fill="{NAVY}"/></g>' for i in range(45))
-    css = ("@keyframes w{to{transform:rotate(360deg)}}.wheel{animation:w 3s linear infinite}@keyframes ride{from{transform:translateX(-130px)}to{transform:translateX(960px)}}"
+    css = ("@keyframes role{0%{opacity:0;transform:translateY(8px)}4%,30%{opacity:1;transform:none}34%,100%{opacity:0;transform:translateY(-8px)}}.role{opacity:0;animation:role 10.5s infinite}.r1{animation-delay:3.5s}.r2{animation-delay:7s}"
+           "@keyframes w{to{transform:rotate(360deg)}}.wheel{animation:w 3s linear infinite}@keyframes ride{from{transform:translateX(-130px)}to{transform:translateX(960px)}}"
            ".ride{animation:ride 30s linear infinite;animation-delay:-12s}" + leg_css("la", 0) + leg_css("lb", 180)
-           + "@media (prefers-reduced-motion:reduce){*{animation:none!important}.ride{transform:translateX(400px)}}")
-    save("header.svg", W, H, b, "Fahim Ali Raj. Software developer, researching AI security. Computer Science and Engineering, BUBT, Dhaka. A painted rickshaw rides past the city.", css)
+           + "@media (prefers-reduced-motion:reduce){*{animation:none!important}.ride{transform:translateX(400px)}.r0{opacity:1}}")
+    save("header.svg", W, H, b, "Fahim Ali Raj. Full-stack developer, AI security researcher, hackathon builder. I build software that explains its decisions, and test AI for the ways it can be tricked.", css)
 
 
 ICONS = {  # 48 x 48 line drawings: ivory strokes, one marigold detail
@@ -133,22 +157,26 @@ ICONS = {  # 48 x 48 line drawings: ivory strokes, one marigold detail
     "queryguard": ('<path d="M24,15v18M10,33v-5h28v5"/><circle cx="10" cy="38" r="5"/><circle cx="24" cy="38" r="5"/><circle cx="38" cy="38" r="5"/>', '<circle cx="24" cy="10" r="6"/>'),
 }
 CARDS = [
-    ("capzoryx", "Capzoryx", "Python, team project", ["Cash-flow copilot for small shops. Warns", "weeks before cash runs short."], "Open live demo"),
-    ("trajectiq", "Trajectiq", "React, 3D, team project", ["Spacecraft design and mission simulator", "for NASA Space Apps Challenge 2026."], "Open live demo"),
-    ("agronova", "AgroNova", "JavaScript, ESP32, team project", ["Farm rover driven from a phone. I worked", "on the website, dashboard and AI."], "View source"),
-    ("queryguard", "QueryGuard", "C, Flex, Bison, team project", ["SQL compiler front end with clear error", "messages and 157 regression tests."], "View source"),
-    ("phishguard", "PhishGuard", "Python, CustomTkinter", ["Checks a website and explains the reason", "behind every phishing warning."], "View source"),
-    ("vortex", "Vortex", "Java, JavaFX, team project", ["Real-time voice changer with ten presets", "and a live waveform."], "View source"),
+    ("capzoryx", "Capzoryx", "I worked on Bangla voice input", ["AI finance copilot for small shops in", "Bangladesh. Warns weeks before cash", "runs short, and never moves money."], ["FastAPI", "JavaScript", "Capacitor"], 1),
+    ("trajectiq", "Trajectiq", "NASA Space Apps Challenge 2026", ["Design a spacecraft, launch it, and find", "out exactly why the mission failed.", "8 destinations, 10 mission scenarios."], ["React", "Three.js", "Vite"], 1),
+    ("agronova", "AgroNova", "Champion, EEE Tech Fest 2.0", ["Precision-farming rover with a live control", "room. I worked on the website, dashboard", "and the Plant Doctor AI."], ["ESP32", "MQTT", "Vite", "Gemini"], 0),
+    ("queryguard", "QueryGuard", "Compiler design", ["SQL compiler front end that points to the", "exact line and column of a mistake.", "Backed by 157 regression tests."], ["C", "Flex", "Bison"], 0),
+    ("phishguard", "PhishGuard", "Web security", ["Inspects a site's URL, DNS, TLS and page", "code, then explains every warning sign", "behind its risk score."], ["Python", "CustomTkinter", "Requests"], 0),
+    ("vortex", "Vortex", "Real-time audio", ["Changes your voice as you speak, with ten", "presets, pitch, echo and reverb. Your", "audio never leaves the computer."], ["Java", "JavaFX", "Maven"], 0),
 ]
 
 
 def cards():
-    for slug, name, tech, lines, link in CARDS:
+    for slug, name, note, lines, tech, live in CARDS:
         a, d = ICONS[slug]
         b = (f'<g transform="translate(26,26)"><g fill="none" stroke="{IVORY}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">{a}</g><g fill="{MARI}">{d}</g></g>'
-             + text(94, 49, name, 29, IVORY, 700) + text(94, 74, tech, 17, SOFT))
-        b += "".join(text(26, 116 + i * 26, t, 19.5) for i, t in enumerate(lines)) + text(26, 182, link, 17.5, MARI, 700)
-        save(f"projects/{slug}.svg", 440, 206, b, f"{name}. {' '.join(lines)} {tech}.")
+             + text(92, 49, name, 29, IVORY, 700) + text(92, 75, note, 17.5, MARI))
+        if live:
+            b += f'<rect x="352" y="28" width="62" height="26" rx="13" fill="{TEAL}"/><circle class="dot" cx="366" cy="41" r="4" fill="{IVORY}"/>' + text(376, 46.5, "Live", 15.5, IVORY, 700)
+        else:
+            b += f'<rect x="352" y="28" width="62" height="26" rx="13" fill="none" stroke="{LINE}" stroke-width="1.5"/>' + text(383, 46.5, "Code", 15.5, SOFT, 700, "middle")
+        b += "".join(text(26, 116 + i * 26, t, 19.5) for i, t in enumerate(lines)) + chips(26, 192, tech, 16)
+        save(f"projects/{slug}.svg", 440, 242, b, f"{name}. {note}. {' '.join(lines)} {', '.join(tech)}.", "@keyframes dot{50%{opacity:.25}}.dot{animation:dot 2s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.dot{animation:none}}")
 
 
 def recognition():
@@ -163,11 +191,14 @@ def recognition():
 
 
 def skills():
-    rows = [("Languages", "Java, Python, JavaScript, C, HTML, CSS"), ("Tools", "JavaFX, WebGL, Flex, Bison, Maven, Git, GitHub Actions"),
-            ("Research", "AI security, model calibration, uncertainty, phishing detection")]
-    b = "".join(f'<path d="M32,{y}H868" stroke="{LINE}" stroke-width="1.5"/>' for y in (68, 124))
-    b += "".join(text(32, 45 + i * 56, k, 21, MARI, 700) + text(186, 45 + i * 56, v, 21.5) for i, (k, v) in enumerate(rows))
-    save("skills.svg", 900, 188, b, " ".join(f"{k}: {v}." for k, v in rows))
+    rows = [("Languages", ["Java", "Python", "JavaScript", "TypeScript", "C", "HTML", "CSS"]),
+            ("Web, backend", ["React", "Next.js", "Three.js", "Tailwind", "FastAPI", "PostgreSQL"]),
+            ("Desktop, systems", ["JavaFX", "CustomTkinter", "Maven", "Flex", "Bison"]),
+            ("AI, data", ["scikit-learn", "NumPy", "Forecasting", "Calibration", "Prompt injection"]),
+            ("Tools", ["Git", "GitHub Actions", "Pytest", "Vercel"])]
+    b = "".join(f'<path d="M32,{76 + i * 60}H868" stroke="{LINE}" stroke-width="1.5"/>' for i in range(4))
+    b += "".join(text(32, 53 + i * 60, k, 20.5, MARI, 700) + chips(212, 28 + i * 60, v, 19.5, pad=13) for i, (k, v) in enumerate(rows))
+    save("skills.svg", 900, 330, b, " ".join(f"{k}: {', '.join(v)}." for k, v in rows))
 
 
 def button(slug, label, w):
