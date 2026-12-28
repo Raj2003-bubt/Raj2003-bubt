@@ -1,4 +1,4 @@
-name: Paint the profile
+name: Refresh profile
 
 on:
   schedule:
@@ -23,21 +23,29 @@ jobs:
       - name: Get the lettering
         run: |
           pip install --break-system-packages fonttools brotli
-          npm install --no-save --no-package-lock --prefix /tmp/fonts @fontsource/atma@5 @fontsource/hind-siliguri@5
+          npm install --no-save --no-package-lock --prefix /tmp/fonts @fontsource/hind-siliguri@5
 
       - name: Paint
-        run: python3 scripts/paint.py
+        run: rm -rf assets && python3 scripts/paint.py
         env:
           FONT_DIR: /tmp/fonts/node_modules/@fontsource
+
+      - name: Draw the contribution snake
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            assets/snake-dark.svg?color_snake=#eba63f&color_dots=#161d33,#25386f,#3b57a6,#6485d9,#adc2f6
+            assets/snake-light.svg?color_snake=#e0912a&color_dots=#ebedf0,#c3cff0,#8aa0dd,#4f69bd,#22357c
+        env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PROFILE_LOGIN: ${{ github.repository_owner }}
 
       - name: Save
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets
+          git add -A assets
           git diff --cached --quiet && exit 0
-          git commit -m "Repaint the garden"
+          git commit -m "Refresh profile panels"
           git pull --rebase
           git push
