@@ -1,41 +1,42 @@
 <div align="center">
 
-<img src="./assets/header.svg" width="100%" alt="Fahim Ali Raj. Software developer from Bangladesh, researching safer AI and security, CSE undergraduate at BUBT. Painted like the back panel of a Dhaka rickshaw.">
+<img src="./assets/header.svg" width="100%" alt="Fahim Ali Raj. Software developer, researching AI security. Computer Science and Engineering, BUBT, Dhaka.">
 
-<a href="https://www.linkedin.com/in/fahim-ali-raj-730589329/"><img src="./assets/linkedin.svg" height="44" alt="LinkedIn"></a>
-<a href="mailto:fahimalibubt@gmail.com"><img src="./assets/email.svg" height="44" alt="Email me"></a>
+<a href="https://www.linkedin.com/in/fahim-ali-raj-730589329/"><img src="./assets/linkedin.svg" height="40" alt="LinkedIn"></a>
+<a href="mailto:fahimalibubt@gmail.com"><img src="./assets/email.svg" height="40" alt="Email"></a>
 
 </div>
 
-In Dhaka, every rickshaw carries a hand-painted panel that says who its owner is. This one is mine.
+I'm a Computer Science and Engineering undergraduate at **Bangladesh University of Business and Technology (BUBT)**. I build web and desktop software, and I co-authored a paper on how to evaluate prompt-injection detectors, presented at IEEE CSDE 2026.
 
-I study **Computer Science and Engineering at BUBT** and build software that shows its reasoning: a phishing checker that explains each warning, a compiler that points at your exact mistake, a finance copilot that never moves your money. I also research how to test AI security tools honestly. I'm looking for an **internship** in software or AI security.
+I'm looking for an **internship** in software engineering or AI security.
 
 ## Projects
 
 <p align="center">
-<a href="https://capzoryx.vercel.app/demo"><img src="./assets/projects/capzoryx.svg" width="49%" alt="Capzoryx: AI finance copilot for small shops. Shows weeks ahead if cash runs short. Python, team project."></a>
-<a href="https://trajectiq-omega.vercel.app"><img src="./assets/projects/trajectiq.svg" width="49%" alt="Trajectiq: design a spacecraft, fly the mission, find out why it failed. NASA Space Apps, team project."></a>
-<a href="https://github.com/Raj2003-bubt/AgroNova"><img src="./assets/projects/agronova.svg" width="49%" alt="AgroNova: a farm rover you drive from a phone. I worked on web, dashboard and AI. Team project."></a>
-<a href="https://github.com/Raj2003-bubt/PhishGuard--Advanced-Phishing-Website-Detector"><img src="./assets/projects/phishguard.svg" width="49%" alt="PhishGuard: inspects a website and explains every phishing signal it finds. Python, CustomTkinter."></a>
-<a href="https://github.com/Raj2003-bubt/Vortex---Real-Time-Voice-Changer"><img src="./assets/projects/vortex.svg" width="49%" alt="Vortex: changes your voice live, with ten presets and a moving waveform. Java, JavaFX, academic project."></a>
-<a href="https://github.com/Raj2003-bubt/QueryGuard"><img src="./assets/projects/queryguard.svg" width="49%" alt="QueryGuard: a mini SQL compiler that catches your mistakes before a database does. C, Flex, Bison."></a>
+<a href="https://capzoryx.vercel.app/demo"><img src="./assets/projects/capzoryx.svg" width="49%" alt="Capzoryx: cash-flow copilot for small shops. Warns weeks before cash runs short. Python, team project. Live demo."></a>
+<a href="https://trajectiq-omega.vercel.app"><img src="./assets/projects/trajectiq.svg" width="49%" alt="Trajectiq: spacecraft design and mission simulator for NASA Space Apps Challenge 2026. React, 3D, team project. Live demo."></a>
+<a href="https://github.com/Raj2003-bubt/AgroNova"><img src="./assets/projects/agronova.svg" width="49%" alt="AgroNova: farm rover driven from a phone. I worked on the website, dashboard and AI. JavaScript, ESP32, team project."></a>
+<a href="https://github.com/Raj2003-bubt/QueryGuard"><img src="./assets/projects/queryguard.svg" width="49%" alt="QueryGuard: SQL compiler front end with clear error messages and 157 regression tests. C, Flex, Bison, team project."></a>
+<a href="https://github.com/Raj2003-bubt/PhishGuard--Advanced-Phishing-Website-Detector"><img src="./assets/projects/phishguard.svg" width="49%" alt="PhishGuard: checks a website and explains the reason behind every phishing warning. Python, CustomTkinter."></a>
+<a href="https://github.com/Raj2003-bubt/Vortex---Real-Time-Voice-Changer"><img src="./assets/projects/vortex.svg" width="49%" alt="Vortex: real-time voice changer with ten presets and a live waveform. Java, JavaFX, team project."></a>
 </p>
 
-<sub>Click a panel to open it. Capzoryx, Trajectiq, AgroNova and Vortex are team projects. Code: <a href="https://github.com/Raj2003-bubt/Capzoryx">Capzoryx</a> and <a href="https://github.com/Raj2003-bubt/Trajectiq">Trajectiq</a>.</sub>
+<sub>Source code for the live demos: <a href="https://github.com/Raj2003-bubt/Capzoryx">Capzoryx</a>, <a href="https://github.com/Raj2003-bubt/Trajectiq">Trajectiq</a></sub>
 
 ## Recognition and research
 
-<img src="./assets/medals.svg" width="100%" alt="Champion, Project Showcase, EEE Tech Fest 2.0, with Team AgroNova. 2nd Runner-Up, BUBT AI Talent Hunt 2026, senior category. Paper presented at IEEE CSDE 2026.">
+<img src="./assets/recognition.svg" width="100%" alt="Champion, Project Showcase, EEE Tech Fest 2.0, BUBT, with Team AgroNova. 2nd Runner-Up, BUBT AI Talent Hunt 2026, senior category. Paper presented at IEEE CSDE 2026.">
 
-**The paper:** *Beyond Balanced Benchmarks: Calibration, Uncertainty, and Deployment-Aware Evaluation of Prompt-Injection Detectors under Source Shift*, with Mahbuba Habib, MD Habibuzzaman and Md Mahin Ahmed Bhuiyan.
+**Paper:** *Beyond Balanced Benchmarks: Calibration, Uncertainty, and Deployment-Aware Evaluation of Prompt-Injection Detectors under Source Shift*. With Mahbuba Habib, MD Habibuzzaman and Md Mahin Ahmed Bhuiyan.
 
-## What I work with
+## Skills
 
-<img src="./assets/stack.svg" width="100%" alt="I write Java, Python, JavaScript, C, HTML and CSS. I build with JavaFX, WebGL, Flex and Bison, Maven, GitHub Actions. I study AI security, model calibration, phishing signals, uncertainty.">
+<img src="./assets/skills.svg" width="100%" alt="Languages: Java, Python, JavaScript, C, HTML, CSS. Tools: JavaFX, WebGL, Flex, Bison, Maven, Git, GitHub Actions. Research: AI security, model calibration, uncertainty, phishing detection.">
 
-## My year, in flowers
+## Contributions
 
-<img src="./assets/garden.svg" width="100%" alt="A year of GitHub contributions drawn as a garden with one flower for each active day. A rickshaw rides past. Repainted daily.">
-
-<sub>One flower for each day I contributed. Busier days grow bigger flowers. <a href="./scripts/paint.py">A script</a> repaints it every night.</sub>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/snake-dark.svg">
+  <img src="./assets/snake-light.svg" width="100%" alt="A snake moving across my GitHub contribution graph">
+</picture>
